@@ -1,0 +1,15 @@
+dataset,scenario,weighted_sum,lexicographic,topsis,all_rules_agree
+liaci,A1_onboard_60fps,fpn,fpn,fpn,True
+liaci,A2_onboard_30fps,fpn,fpn,fpn,True
+liaci,B_high_quality_offline,fpn,fpn,fpn,True
+liaci,C_sustainable_retraining,fpn,fpn,fpn,True
+mavecodd,A1_onboard_60fps,unet_r34,unet_r34,unet_r34,True
+mavecodd,A2_onboard_30fps,unet_r34,unet_r34,unet_r34,True
+mavecodd,B_high_quality_offline,unet_r34,unet_r34,unet_r34,True
+mavecodd,C_sustainable_retraining,unet_r34,unet_r34,unet_r34,True
+original,A1_onboard_60fps,unet_r34,fpn,unet_r34,False
+original,A2_onboard_30fps,fpn,fpn,unet_r34,False
+original,B_high_quality_offline,fpn,fpn,fpn,True
+original,C_sustainable_retraining,fpn,unet_r34,unet_r34,False
+original,A2abs_onboard_30fps_original,fpn,fpn,yolov8-seg,False
+original,Babs_high_quality_original,fpn,fpn,fpn,True

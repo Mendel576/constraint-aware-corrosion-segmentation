@@ -1,0 +1,5 @@
+scenario,feasible_set,n_feasible,selected_model,utility,constraints
+A1_onboard_60fps,"unet_r34,fpn",2,unet_r34,1.0,e2e_p95_ms<=16.7; micro_iou_rel>=0.9
+A2_onboard_30fps,"unet_r34,fpn",2,unet_r34,1.0,e2e_p95_ms<=33.3; micro_iou_rel>=0.9
+B_high_quality_offline,unet_r34,1,unet_r34,1.0,e2e_p95_ms<=100.0; micro_iou_rel>=0.97
+C_sustainable_retraining,"unet_r34,fpn",2,unet_r34,1.0,e2e_p95_ms<=100.0; micro_iou_rel>=0.9

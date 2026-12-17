@@ -1,0 +1,4 @@
+dataset,metric,models,n_images,statistic,pvalue
+liaci,iou,"deeplabv3,fpn,maskrcnn,unet,unet_r34,yolov8-seg",99,179.34735706580383,7.37601226995549e-37
+mavecodd,iou,"deeplabv3,fpn,maskrcnn,unet,unet_r34,yolov8-seg",75,203.19465648854958,5.887409806171387e-42
+original,iou,"deeplabv3,fpn,maskrcnn,unet,unet_r34,yolov8-seg",98,145.63742690058479,1.1320818594066285e-29

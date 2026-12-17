@@ -1,0 +1,11 @@
+{
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.239",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "cuda": "13.0",
+  "cudnn": 92900,
+  "python": "3.13.18",
+  "cpu": "x86_64"
+}

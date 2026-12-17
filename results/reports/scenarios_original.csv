@@ -1,0 +1,7 @@
+scenario,feasible_set,n_feasible,selected_model,utility,constraints
+A1_onboard_60fps,"unet_r34,fpn",2,unet_r34,0.6000000000000001,e2e_p95_ms<=16.7; micro_iou_rel>=0.9
+A2_onboard_30fps,"fpn,unet_r34,deeplabv3",3,fpn,0.7809242545622019,e2e_p95_ms<=33.3; micro_iou_rel>=0.9
+B_high_quality_offline,"fpn,deeplabv3",2,fpn,1.0,e2e_p95_ms<=100.0; micro_iou_rel>=0.97
+C_sustainable_retraining,"fpn,unet_r34,deeplabv3",3,fpn,0.9483055652738372,e2e_p95_ms<=100.0; micro_iou_rel>=0.9
+A2abs_onboard_30fps_original,"fpn,yolov8-seg,unet_r34,deeplabv3",4,fpn,0.6380975522325344,e2e_p95_ms<=33.3; micro_iou>=0.7
+Babs_high_quality_original,"fpn,deeplabv3",2,fpn,1.0,micro_iou>=0.8; micro_recall>=0.9

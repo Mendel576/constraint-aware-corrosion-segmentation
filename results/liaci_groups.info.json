@@ -1,0 +1,8 @@
+{
+  "threshold": 0.8125,
+  "method": "resnet",
+  "target_groups": 1561,
+  "n_images": 1893,
+  "n_groups": 1562,
+  "largest_group_fraction": 0.005810882197569995
+}
