@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "Constraint-Aware Selection of Deep Learning Architectures for Maritime Corrosion Inspection: code and results"
+type: software
+license: MIT
+version: "1.0"
+authors:
+  - family-names: Espinoza
+    given-names: Julio
+    affiliation: "Universidad de Concepción"
+  - family-names: Orrego
+    given-names: Rodrigo
+    affiliation: "Universidad de Concepción"
+  - family-names: Medel
+    given-names: Alvaro
+    affiliation: "Universidad de Concepción"
+  - family-names: Verdugo
+    given-names: Ignacio
+    affiliation: "Universidad Andres Bello"
+  - family-names: Garcés
+    given-names: Hugo O.
+    affiliation: "Universidad de Concepción"
+    orcid: "https://orcid.org/0000-0002-7809-708X"
+keywords:
+  - corrosion segmentation
+  - multi-criteria decision-making
+  - constraint-aware model selection
+  - deep learning
