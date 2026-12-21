@@ -1,0 +1,15 @@
+dataset,scenario,weighted_sum,lexicographic,topsis,all_rules_agree,lexicographic_reversed_ties,selected_micro_iou,fit_for_use
+liaci,A1_onboard_60fps,fpn,fpn,fpn,True,fpn,0.3357898411334285,False
+liaci,A2_onboard_30fps,fpn,fpn,fpn,True,fpn,0.3357898411334285,False
+liaci,B_high_quality_offline,fpn,fpn,fpn,True,fpn,0.3357898411334285,False
+liaci,C_sustainable_retraining,fpn,fpn,fpn,True,fpn,0.3357898411334285,False
+mavecodd,A1_onboard_60fps,unet_r34,unet_r34,unet_r34,True,unet_r34,0.6034083422571124,True
+mavecodd,A2_onboard_30fps,unet_r34,unet_r34,unet_r34,True,unet_r34,0.6034083422571124,True
+mavecodd,B_high_quality_offline,unet_r34,unet_r34,unet_r34,True,unet_r34,0.6034083422571124,True
+mavecodd,C_sustainable_retraining,unet_r34,unet_r34,unet_r34,True,unet_r34,0.6034083422571124,True
+instance_corrosion_v2,A1_onboard_60fps,unet_r34,fpn,unet_r34,False,unet_r34,0.7747852732999408,True
+instance_corrosion_v2,A2_onboard_30fps,fpn,fpn,unet_r34,False,unet_r34,0.8109207572716824,True
+instance_corrosion_v2,B_high_quality_offline,fpn,fpn,fpn,True,fpn,0.8109207572716824,True
+instance_corrosion_v2,C_sustainable_retraining,fpn,unet_r34,unet_r34,False,unet_r34,0.8109207572716824,True
+instance_corrosion_v2,A2abs_onboard_30fps_instance_corrosion_v2,fpn,fpn,yolov8-seg,False,yolov8-seg,0.8109207572716824,True
+instance_corrosion_v2,Babs_high_quality_instance_corrosion_v2,fpn,fpn,fpn,True,fpn,0.8109207572716824,True

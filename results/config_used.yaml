@@ -1,0 +1,196 @@
+seed: 42
+device: auto
+output_dir: results
+image_size: 512
+batch_size: 4
+epochs: 20
+learning_rate: 0.0001
+num_workers: 2
+amp: true
+threshold: 0.5
+grid_carbon_intensity_g_per_kwh: 320.0
+pue: 1.0
+datasets:
+  instance_corrosion_v2:
+    type: yolo_splits
+    root: datasets/instance_corrosion_v2
+  liaci:
+    type: paired_folders
+    images: datasets/LIACi/LIACi_dataset_pretty/images
+    masks: datasets/LIACi/LIACi_dataset_pretty/masks/corrosion
+    positive_values: null
+    groups_csv: results/liaci_groups.csv
+    groups_threshold: 0.9
+    groups_target: 1561
+  mavecodd:
+    type: paired_folders
+    images: datasets/MaVeCoDD_clean/images
+    masks: datasets/MaVeCoDD_clean/masks
+    positive_values: null
+    cv_folds: 5
+models:
+- unet
+- unet_r34
+- deeplabv3
+- fpn
+- maskrcnn
+- yolov8-seg
+experiment:
+  primary_dataset: instance_corrosion_v2
+  run_all_datasets_benchmark: true
+  cross_domain: true
+  robustness: true
+  explainability: true
+  seeds:
+  - 42
+  - 123
+  - 2026
+training:
+  optimizer: AdamW
+  weight_decay: 0.0001
+  patience: 8
+  pretrained: true
+maskrcnn:
+  batch_size: 2
+  score_thresh: 0.31
+  mask_thresh: 0.5
+yolo:
+  weights: yolov8n-seg.pt
+  imgsz: 640
+  batch_size: 8
+  optimizer: AdamW
+  lr0: null
+  conf: 0.31
+latency:
+  n_frames: 100
+  warmup: 20
+  repeats: 3
+  constraint_statistic: e2e_p95_ms
+  sweep_grid_ms:
+  - 10
+  - 16.7
+  - 20
+  - 25
+  - 33.3
+  - 50
+  - 75
+  - 100
+robustness:
+  corruptions:
+  - brightness
+  - contrast
+  - blur
+  - noise
+  - jpeg
+  - downsample
+  severities:
+  - 0.15
+  - 0.3
+performance:
+  warmup: 10
+  iterations: 50
+fitness_min_iou: 0.5
+decision_dataset_order:
+- liaci
+- mavecodd
+- instance_corrosion_v2
+scenarios:
+  A1_onboard_60fps:
+    constraints:
+      e2e_p95_ms:
+      - <=
+      - 16.7
+      micro_iou_rel:
+      - '>='
+      - 0.9
+    weights:
+      micro_iou: 0.4
+      e2e_p95_ms: 0.4
+      train_co2_g: 0.2
+  A2_onboard_30fps:
+    constraints:
+      e2e_p95_ms:
+      - <=
+      - 33.3
+      micro_iou_rel:
+      - '>='
+      - 0.9
+    weights:
+      micro_iou: 0.4
+      e2e_p95_ms: 0.4
+      train_co2_g: 0.2
+  B_high_quality_offline:
+    constraints:
+      e2e_p95_ms:
+      - <=
+      - 100.0
+      micro_iou_rel:
+      - '>='
+      - 0.97
+    weights:
+      micro_iou: 0.6
+      micro_recall: 0.3
+      train_co2_g: 0.1
+  C_sustainable_retraining:
+    constraints:
+      e2e_p95_ms:
+      - <=
+      - 100.0
+      micro_iou_rel:
+      - '>='
+      - 0.9
+    weights:
+      train_co2_g: 0.6
+      micro_iou: 0.4
+  A2abs_onboard_30fps_instance_corrosion_v2:
+    apply_to:
+    - instance_corrosion_v2
+    constraints:
+      e2e_p95_ms:
+      - <=
+      - 33.3
+      micro_iou:
+      - '>='
+      - 0.7
+    weights:
+      micro_iou: 0.4
+      e2e_p95_ms: 0.4
+      train_co2_g: 0.2
+  Babs_high_quality_instance_corrosion_v2:
+    apply_to:
+    - instance_corrosion_v2
+    constraints:
+      micro_iou:
+      - '>='
+      - 0.8
+      micro_recall:
+      - '>='
+      - 0.9
+    weights:
+      micro_iou: 0.6
+      micro_recall: 0.3
+      train_co2_g: 0.1
+fix_plan:
+  retrain:
+    instance_corrosion_v2:
+    - unet
+    - unet_r34
+    - deeplabv3
+    - fpn
+    - maskrcnn
+    - yolov8-seg
+    liaci:
+    - unet
+    - unet_r34
+    - deeplabv3
+    - fpn
+    - maskrcnn
+    - yolov8-seg
+    mavecodd:
+    - unet
+    - unet_r34
+    - deeplabv3
+    - fpn
+    - maskrcnn
+    - yolov8-seg
+  cross_domain: true

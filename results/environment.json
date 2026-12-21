@@ -1,0 +1,8 @@
+{
+  "torch": "2.15.0+cu132",
+  "device": "cpu",
+  "torchvision": "0.29.2+cu132",
+  "ultralytics": "8.4.234",
+  "python": "3.13.18",
+  "cpu": "x86_64"
+}
